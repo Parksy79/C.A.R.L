@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>C.A.R.L. | Camp Against Real Life - Electric Forest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --golden-sun: #f9a826;
+            --warm-amber: #eb8f34;
+            --pine-green: #1e4d2b;
+            --deep-pine: #0f3d1f;
+            --forest-shadow: #0a2415;
+            --sky-orange: #ff9a56;
+            --soft-gold: #ffd89b;
+            --tree-bark: #4a3829;
+            --cream: #fef9f3;
+            --sunset-pink: #ffb88c;
+            --midnight-green: #071a0e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: var(--midnight-green);
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ─── SKY GRADIENT HERO BACKDROP ─── */
+        .sky-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(
+                180deg,
+                #0d1b2a 0%,
+                #1a2e1e 18%,
+                #1e4d2b 35%,
+                #2d6b3a 50%,
+                #eb8f34 72%,
+                #f9a826 85%,
+                #ffd89b 100%
+            );
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        /* ─── STAR FIELD ─── */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.3); }
+        }
+
+        /* ─── TREELINE SVG SILHOUETTE ─── */
+        .treeline {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 320px;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.97;
+        }
+
+        /* ─── FIREFLY PARTICLES ─── */
+        .firefly {
+            position: fixed;
+            border-radius: 50%;
+            animation: float var(--dur, 15s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.4; }
+            25%  { transform: translateY(-35px) translateX(28px) scale(1.25); opacity: 0.8; }
+            50%  { transform: translateY(-55px) translateX(-18px) scale(0.85); opacity: 0.5; }
+            75%  { transform: translateY(-28px) translateX(-32px) scale(1.15); opacity: 0.65; }
+        }
+
+        /* ─── LAYOUT ─── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            padding: 100px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(5rem, 14vw, 9.5rem);
+            font-weight: 900;
+            letter-spacing: 18px;
+            line-height: 1;
+            background: linear-gradient(145deg, #ffd89b 0%, #f9a826 40%, #eb8f34 70%, #ff9a56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoGlow 6s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        @keyframes logoGlow {
+            0%   { filter: drop-shadow(0 0 18px rgba(249,168,38,0.5)) drop-shadow(0 0 40px rgba(235,143,52,0.3)); }
+            50%  { filter: drop-shadow(0 0 30px rgba(255,154,86,0.8)) drop-shadow(0 0 70px rgba(249,168,38,0.45)); }
+            100% { filter: drop-shadow(0 0 22px rgba(255,216,155,0.7)) drop-shadow(0 0 50px rgba(235,143,52,0.35)); }
+        }
+
+        .logo-dot-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 10px 0 20px;
+        }
+        .logo-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--golden-sun);
+            opacity: 0.7;
+        }
+
+        .tagline {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+            color: var(--golden-sun);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-shadow: 0 0 18px rgba(249,168,38,0.55);
+            margin-bottom: 14px;
+        }
+
+        .subtagline {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+            color: var(--cream);
+            opacity: 0.88;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .age-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--deep-pine);
+            background: linear-gradient(135deg, var(--golden-sun), var(--warm-amber));
+            padding: 9px 28px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(249,168,38,0.45);
+        }
+
+        /* ─── NAVIGATION ─── */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 70px;
+        }
+
+        nav a {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--cream);
+            text-decoration: none;
+            padding: 11px 26px;
+            border: 1.5px solid rgba(249,168,38,0.55);
+            border-radius: 50px;
+            background: rgba(30,77,43,0.55);
+            backdrop-filter: blur(12px);
+            transition: all 0.35s ease;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+        }
+
+        nav a:hover {
+            background: var(--golden-sun);
+            color: var(--deep-pine);
+            border-color: var(--golden-sun);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(249,168,38,0.5);
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            background: rgba(15, 61, 31, 0.52);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            padding: 64px 52px;
+            margin-bottom: 44px;
+            border: 1.5px solid rgba(249,168,38,0.28);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── HEADINGS ─── */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+            font-weight: 700;
+            color: var(--soft-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 22px rgba(255,216,155,0.4), 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .section-rule {
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--golden-sun), transparent);
+            margin: 16px auto 36px;
+            border: none;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            color: var(--golden-sun);
+            margin: 38px 0 20px;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+            text-shadow: 0 0 12px rgba(249,168,38,0.35);
+        }
+
+        p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            line-height: 1.95;
+            margin-bottom: 20px;
+            color: var(--cream);
+            opacity: 0.93;
+            text-align: center;
+        }
+
+        /* ─── GRIDS ─── */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin: 36px 0;
+        }
+
+        .info-box {
+            background: linear-gradient(145deg, rgba(249,168,38,0.1), rgba(235,143,52,0.08));
+            padding: 30px 26px;
+            border-radius: 18px;
+            border: 1px solid rgba(249,168,38,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-6px);
+            border-color: rgba(249,168,38,0.65);
+            box-shadow: 0 14px 38px rgba(0,0,0,0.3), 0 0 22px rgba(249,168,38,0.2);
+            background: linear-gradient(145deg, rgba(249,168,38,0.18), rgba(235,143,52,0.15));
+        }
+
+        .info-box h4 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--soft-gold);
+            margin-bottom: 14px;
+        }
+
+        .info-box p {
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 0;
+            opacity: 0.85;
+        }
+
+        /* ─── CAMP CARDS ─── */
+        .camp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 36px 0;
+        }
+
+        .camp-card {
+            background: linear-gradient(155deg, rgba(249,168,38,0.12), rgba(15,61,31,0.6));
+            padding: 46px 34px;
+            border-radius: 22px;
+            border: 1.5px solid rgba(249,168,38,0.4);
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+        }
+
+        .camp-card:hover {
+            transform: translateY(-14px);
+            border-color: var(--warm-amber);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35), 0 0 35px rgba(235,143,52,0.3);
+        }
+
+        .camp-card .icon {
+            font-size: 3.2rem;
+            display: block;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 0 10px rgba(249,168,38,0.5));
+        }
+
+        .camp-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--soft-gold);
+            margin-bottom: 18px;
+            text-shadow: 0 0 14px rgba(255,216,155,0.35);
+        }
+
+        .camp-card .tag {
+            display: inline-block;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--deep-pine);
+            background: linear-gradient(135deg, var(--golden-sun), var(--warm-amber));
+            padding: 6px 18px;
+            border-radius: 30px;
+            margin-top: 18px;
+        }
+
+        /* ─── HIGHLIGHT BOX ─── */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(249,168,38,0.12), rgba(235,143,52,0.1));
+            border-left: 3px solid var(--golden-sun);
+            padding: 24px 28px;
+            margin: 28px 0;
+            border-radius: 0 14px 14px 0;
+            box-shadow: 0 0 18px rgba(249,168,38,0.12);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* ─── FORM SECTION ─── */
+        .form-section {
+            background: linear-gradient(145deg, rgba(10,36,21,0.75), rgba(30,77,43,0.6));
+            padding: 50px 48px;
+            border-radius: 24px;
+            border: 1.5px solid var(--warm-amber);
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 28px rgba(235,143,52,0.15);
+        }
+
+        .form-fields-list {
+            background: rgba(249,168,38,0.1);
+            padding: 24px 28px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(249,168,38,0.3);
+        }
+
+        .form-fields-list p {
+            text-align: center;
+            margin: 0;
+            font-size: 0.97rem;
+            line-height: 2.1;
+        }
+
+        .form-container {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.4), 0 0 18px rgba(249,168,38,0.15);
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.88rem;
+            opacity: 0.75;
+        }
+
+        .form-note a {
+            color: var(--golden-sun);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ─── BUTTONS ─── */
+        .cta-button {
+            display: inline-block;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--deep-pine);
+            background: linear-gradient(135deg, var(--golden-sun), var(--warm-amber));
+            padding: 17px 44px;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 28px rgba(249,168,38,0.4);
+            margin: 16px 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 14px 42px rgba(235,143,52,0.6);
+            background: linear-gradient(135deg, var(--warm-amber), var(--sky-orange));
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, var(--pine-green), var(--tree-bark));
+            color: var(--cream);
+            box-shadow: 0 8px 28px rgba(30,77,43,0.4);
+        }
+        .cta-button.secondary:hover {
+            background: linear-gradient(135deg, var(--tree-bark), var(--pine-green));
+            box-shadow: 0 14px 42px rgba(30,77,43,0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 28px rgba(249,168,38,0.4); }
+            50% { transform: scale(1.04); box-shadow: 0 12px 36px rgba(249,168,38,0.6); }
+        }
+        .pulse { animation: pulse 3.2s ease-in-out infinite; }
+
+        /* ─── COUNSELOR REQUIREMENTS LIST ─── */
+        .req-list {
+            list-style: none;
+            margin: 20px 0 30px;
+        }
+        .req-list li {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding: 10px 0 10px 30px;
+            border-bottom: 1px solid rgba(249,168,38,0.12);
+            position: relative;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+        .req-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: var(--golden-sun);
+            font-size: 0.6rem;
+            top: 14px;
+        }
+        .req-list li strong {
+            color: var(--soft-gold);
+            font-weight: 600;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            text-align: center;
+            padding: 70px 20px 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            background: linear-gradient(135deg, var(--golden-sun), var(--warm-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .footer-tagline {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--golden-sun);
+            opacity: 0.65;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 30px;
+        }
+
+        .social-links a {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--golden-sun);
+            text-decoration: none;
+            padding: 10px 24px;
+            border: 1.5px solid rgba(249,168,38,0.4);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(249,168,38,0.15);
+            border-color: var(--golden-sun);
+            transform: translateY(-2px);
+        }
+
+        .footer-disclaimer {
+            font-size: 0.85rem;
+            opacity: 0.5;
+            font-style: italic;
+            max-width: 640px;
+            margin: 0 auto 16px;
+            line-height: 1.7;
+        }
+
+        .footer-sign {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--soft-gold);
+            opacity: 0.6;
+            margin-top: 20px;
+        }
+
+        /* ─── DIVIDER ─── */
+        .ornament {
+            text-align: center;
+            color: var(--golden-sun);
+            opacity: 0.4;
+            font-size: 1rem;
+            letter-spacing: 10px;
+            margin: 0 0 36px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            /* Layout */
+            .container { padding: 0 16px; }
+
+            /* Header */
+            header { padding: 60px 0 40px; }
+            .logo { letter-spacing: 6px; }
+            .tagline { letter-spacing: 4px; font-size: 0.75rem; }
+            .subtagline { font-size: 1rem; }
+            .age-badge { font-size: 0.75rem; padding: 8px 20px; }
+
+            /* Nav */
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 40px;
+            }
+            nav a { width: 85%; text-align: center; font-size: 0.72rem; padding: 10px 20px; }
+
+            /* Sections */
+            section { padding: 36px 20px; border-radius: 18px; margin-bottom: 28px; }
+
+            /* Headings */
+            h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+            h3 { font-size: clamp(1.2rem, 5vw, 1.5rem); margin: 24px 0 14px; }
+
+            /* Grids — force single column on small screens */
+            .info-grid,
+            .info-grid[style],
+            .camp-grid { grid-template-columns: 1fr !important; gap: 16px; }
+
+            /* Centered single-item flex containers */
+            div[style*="justify-content:center"] > .info-box {
+                max-width: 100% !important;
+            }
+
+            /* Camp cards */
+            .camp-card { padding: 30px 20px; }
+            .camp-card h4 { font-size: 1.6rem; }
+            .camp-card .icon { font-size: 2.4rem; }
+
+            /* Info boxes */
+            .info-box { padding: 22px 18px; }
+
+            /* Forms */
+            .form-section { padding: 26px 16px; }
+            .form-container { height: 520px; }
+
+            /* Highlight box */
+            .highlight-box { padding: 18px 18px; border-radius: 0 10px 10px 0; }
+
+            /* Requirement list */
+            .req-list li { padding-left: 22px; font-size: 1rem; }
+
+            /* Footer */
+            footer { padding: 50px 16px 36px; }
+            .footer-logo { font-size: 1.6rem; letter-spacing: 6px; }
+            .social-links { gap: 12px; }
+            .social-links a { font-size: 0.7rem; padding: 8px 18px; }
+
+            /* Treeline — shorter on mobile */
+            .treeline { height: 180px; }
+
+            /* Reduce firefly count impact on performance */
+            .firefly { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: clamp(3.2rem, 18vw, 5rem); letter-spacing: 4px; }
+            .tagline { letter-spacing: 3px; }
+            section { padding: 28px 16px; }
+            .form-container { height: 480px; }
+            nav a { width: 92%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Atmospheric layers -->
+    <div class="sky-backdrop"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Treeline SVG -->
+    <svg class="treeline" viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="farTree" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3d22" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#0a2415" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="midTree" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#112e18"/>
+                <stop offset="100%" stop-color="#071a0e"/>
+            </linearGradient>
+            <linearGradient id="nearTree" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0c2412"/>
+                <stop offset="100%" stop-color="#040e07"/>
+            </linearGradient>
+        </defs>
+
+        <!-- ── FAR LAYER: distant hazy pines ── -->
+        <g fill="url(#farTree)" opacity="0.55">
+            <!-- pine: tiered branches, each tier wider than the one above -->
+            <!-- tree at x=40 -->
+            <path d="M40,300 L40,210 L26,235 L32,235 L18,255 L25,255 L10,275 L70,275 L55,255 L62,255 L48,235 L54,235 Z"/>
+            <!-- tree at x=130 -->
+            <path d="M130,300 L130,195 L114,225 L121,225 L104,248 L112,248 L95,270 L165,270 L148,248 L156,248 L139,225 L146,225 Z"/>
+            <!-- tree at x=240 -->
+            <path d="M240,300 L240,215 L227,238 L233,238 L219,258 L226,258 L212,278 L268,278 L254,258 L261,258 L247,238 L253,238 Z"/>
+            <!-- tree at x=360 -->
+            <path d="M360,300 L360,188 L342,220 L350,220 L331,245 L340,245 L320,268 L400,268 L380,245 L389,245 L370,220 L378,220 Z"/>
+            <!-- tree at x=480 -->
+            <path d="M480,300 L480,208 L465,232 L472,232 L456,254 L464,254 L447,276 L513,276 L496,254 L504,254 L488,232 L495,232 Z"/>
+            <!-- tree at x=590 -->
+            <path d="M590,300 L590,200 L573,228 L581,228 L563,252 L572,252 L553,274 L627,274 L608,252 L617,252 L599,228 L607,228 Z"/>
+            <!-- tree at x=710 -->
+            <path d="M710,300 L710,192 L691,224 L700,224 L680,250 L690,250 L668,273 L752,273 L730,250 L740,250 L720,224 L729,224 Z"/>
+            <!-- tree at x=830 -->
+            <path d="M830,300 L830,210 L815,234 L822,234 L807,256 L815,256 L799,278 L861,278 L845,256 L853,256 L838,234 L845,234 Z"/>
+            <!-- tree at x=950 -->
+            <path d="M950,300 L950,196 L932,226 L941,226 L921,250 L931,250 L910,274 L990,274 L969,250 L979,250 L959,226 L968,226 Z"/>
+            <!-- tree at x=1075 -->
+            <path d="M1075,300 L1075,205 L1059,230 L1066,230 L1050,253 L1058,253 L1041,275 L1109,275 L1092,253 L1100,253 L1084,230 L1091,230 Z"/>
+            <!-- tree at x=1200 -->
+            <path d="M1200,300 L1200,194 L1181,226 L1190,226 L1170,252 L1180,252 L1158,275 L1242,275 L1220,252 L1230,252 L1210,226 L1219,226 Z"/>
+            <!-- tree at x=1330 -->
+            <path d="M1330,300 L1330,212 L1315,236 L1322,236 L1306,258 L1314,258 L1297,279 L1363,279 L1346,258 L1354,258 L1338,236 L1345,236 Z"/>
+            <!-- tree at x=1420 -->
+            <path d="M1420,300 L1420,222 L1407,244 L1413,244 L1399,264 L1406,264 L1391,284 L1449,284 L1434,264 L1441,264 L1427,244 L1433,244 Z"/>
+        </g>
+
+        <!-- ── MID LAYER: medium-distance pines ── -->
+        <g fill="url(#midTree)" opacity="0.82">
+            <!-- tree at x=20 -->
+            <path d="M20,300 L20,185 L0,220 L8,220 L-12,248 L-2,248 L-22,274 L62,274 L42,248 L52,248 L32,220 L40,220 Z"/>
+            <!-- tree at x=95 -->
+            <path d="M95,300 L95,170 L73,210 L83,210 L60,240 L71,240 L47,268 L143,268 L119,240 L130,240 L107,210 L117,210 Z"/>
+            <!-- tree at x=195 -->
+            <path d="M195,300 L195,178 L174,215 L184,215 L162,244 L173,244 L149,270 L241,270 L217,244 L228,244 L206,215 L216,215 Z"/>
+            <!-- tree at x=305 -->
+            <path d="M305,300 L305,160 L280,204 L292,204 L265,236 L278,236 L250,265 L360,265 L332,236 L345,236 L318,204 L330,204 Z"/>
+            <!-- tree at x=425 -->
+            <path d="M425,300 L425,174 L403,212 L414,212 L390,242 L402,242 L377,269 L473,269 L448,242 L460,242 L436,212 L448,212 Z"/>
+            <!-- tree at x=535 -->
+            <path d="M535,300 L535,165 L511,207 L523,207 L497,238 L510,238 L483,266 L587,266 L560,238 L573,238 L547,207 L559,207 Z"/>
+            <!-- tree at x=650 -->
+            <path d="M650,300 L650,155 L623,200 L636,200 L607,234 L621,234 L592,263 L708,263 L679,234 L693,234 L664,200 L677,200 Z"/>
+            <!-- tree at x=775 -->
+            <path d="M775,300 L775,170 L752,210 L763,210 L739,241 L751,241 L726,268 L824,268 L799,241 L811,241 L787,210 L798,210 Z"/>
+            <!-- tree at x=895 -->
+            <path d="M895,300 L895,162 L869,206 L881,206 L854,238 L867,238 L839,266 L951,266 L923,238 L936,238 L909,206 L921,206 Z"/>
+            <!-- tree at x=1015 -->
+            <path d="M1015,300 L1015,172 L992,212 L1003,212 L979,243 L991,243 L966,270 L1064,270 L1039,243 L1051,243 L1027,212 L1038,212 Z"/>
+            <!-- tree at x=1140 -->
+            <path d="M1140,300 L1140,160 L1114,204 L1126,204 L1099,236 L1112,236 L1084,265 L1196,265 L1168,236 L1181,236 L1154,204 L1166,204 Z"/>
+            <!-- tree at x=1265 -->
+            <path d="M1265,300 L1265,175 L1242,214 L1253,214 L1228,244 L1240,244 L1214,272 L1316,272 L1290,244 L1302,244 L1277,214 L1288,214 Z"/>
+            <!-- tree at x=1385 -->
+            <path d="M1385,300 L1385,182 L1363,220 L1373,220 L1350,248 L1361,248 L1337,274 L1433,274 L1409,248 L1420,248 L1397,220 L1407,220 Z"/>
+            <!-- tree at x=1460 -->
+            <path d="M1460,300 L1460,192 L1442,224 L1450,224 L1431,250 L1440,250 L1420,275 L1480,275 L1480,300 Z"/>
+        </g>
+
+        <!-- ── NEAR LAYER: close foreground pines, tallest and darkest ── -->
+        <g fill="url(#nearTree)" opacity="1">
+            <!-- tree at x=0 -->
+            <path d="M0,300 L0,148 L-20,195 L-8,195 L-30,228 L-16,228 L-40,260 L40,260 L16,228 L30,228 L8,195 L20,195 L0,148 Z"/>
+            <!-- tree at x=68 -->
+            <path d="M68,300 L68,130 L44,182 L56,182 L30,218 L44,218 L16,252 L120,252 L92,218 L106,218 L80,182 L92,182 Z"/>
+            <!-- tree at x=170 -->
+            <path d="M170,300 L170,140 L147,190 L159,190 L134,226 L147,226 L121,258 L219,258 L193,226 L206,226 L181,190 L193,190 Z"/>
+            <!-- tree at x=272 -->
+            <path d="M272,300 L272,118 L244,176 L258,176 L228,215 L244,215 L213,252 L331,252 L300,215 L316,215 L286,176 L300,176 Z"/>
+            <!-- tree at x=400 -->
+            <path d="M400,300 L400,105 L369,168 L384,168 L351,210 L368,210 L333,250 L467,250 L432,210 L449,210 L416,168 L431,168 Z"/>
+            <!-- tree at x=528 -->
+            <path d="M528,300 L528,125 L502,180 L515,180 L488,218 L502,218 L474,254 L582,254 L554,218 L568,218 L541,180 L554,180 Z"/>
+            <!-- tree at x=638 -->
+            <path d="M638,300 L638,110 L609,170 L624,170 L594,210 L610,210 L578,250 L698,250 L666,210 L682,210 L652,170 L667,170 Z"/>
+            <!-- tree at x=758 -->
+            <path d="M758,300 L758,95 L725,162 L741,162 L707,205 L724,205 L688,248 L828,248 L792,205 L809,205 L775,162 L791,162 Z"/>
+            <!-- tree at x=898 -->
+            <path d="M898,300 L898,120 L871,176 L884,176 L856,215 L870,215 L841,252 L955,252 L926,215 L940,215 L912,176 L925,176 Z"/>
+            <!-- tree at x=1012 -->
+            <path d="M1012,300 L1012,108 L982,168 L997,168 L965,210 L981,210 L948,250 L1076,250 L1043,210 L1059,210 L1027,168 L1042,168 Z"/>
+            <!-- tree at x=1142 -->
+            <path d="M1142,300 L1142,128 L1116,182 L1129,182 L1101,220 L1115,220 L1086,256 L1198,256 L1169,220 L1183,220 L1155,182 L1168,182 Z"/>
+            <!-- tree at x=1258 -->
+            <path d="M1258,300 L1258,112 L1228,172 L1243,172 L1211,214 L1227,214 L1193,254 L1323,254 L1289,214 L1305,214 L1273,172 L1288,172 Z"/>
+            <!-- tree at x=1380 -->
+            <path d="M1380,300 L1380,135 L1354,188 L1367,188 L1339,226 L1353,226 L1324,262 L1436,262 L1407,226 L1421,226 L1393,188 L1406,188 Z"/>
+            <!-- tree at x=1460 -->
+            <path d="M1460,300 L1460,150 L1440,198 L1450,198 L1428,230 L1439,230 L1416,262 L1480,262 L1480,300 Z"/>
+        </g>
+
+        <!-- Ground fill -->
+        <rect x="0" y="285" width="1440" height="15" fill="#040e07"/>
+    </svg>
+
+    <!-- Fireflies: muted rainbow colors -->
+    <div class="firefly" style="top:15%;left:8%;width:5px;height:5px;background:radial-gradient(circle,#c45b5b,transparent);box-shadow:0 0 18px #c45b5b;--dur:14s;--delay:0s;"></div>
+    <div class="firefly" style="top:25%;left:85%;width:4px;height:4px;background:radial-gradient(circle,#7bb85c,transparent);box-shadow:0 0 16px #7bb85c;--dur:16s;--delay:2s;"></div>
+    <div class="firefly" style="top:55%;left:12%;width:6px;height:6px;background:radial-gradient(circle,#5b8fc4,transparent);box-shadow:0 0 20px #5b8fc4;--dur:15s;--delay:1.5s;"></div>
+    <div class="firefly" style="top:75%;left:78%;width:4px;height:4px;background:radial-gradient(circle,#a35bc4,transparent);box-shadow:0 0 16px #a35bc4;--dur:17s;--delay:3s;"></div>
+    <div class="firefly" style="top:45%;left:50%;width:5px;height:5px;background:radial-gradient(circle,#c49a3a,transparent);box-shadow:0 0 18px #c49a3a;--dur:13s;--delay:0.5s;"></div>
+    <div class="firefly" style="top:65%;left:30%;width:4px;height:4px;background:radial-gradient(circle,#5bc4b8,transparent);box-shadow:0 0 16px #5bc4b8;--dur:16s;--delay:2.5s;"></div>
+    <div class="firefly" style="top:35%;left:70%;width:5px;height:5px;background:radial-gradient(circle,#c47a3a,transparent);box-shadow:0 0 18px #c47a3a;--dur:14.5s;--delay:1s;"></div>
+
+    <div class="container">
+
+        <!-- ═══════════════ HEADER ═══════════════ -->
+        <header>
+            <div class="logo-wrap">
+                <h1 class="logo">C.A.R.L.</h1>
+            </div>
+            <div class="logo-dot-row">
+                <div class="logo-dot"></div>
+                <div class="logo-dot"></div>
+                <div class="logo-dot"></div>
+            </div>
+            <p class="tagline">Camp Against Real Life</p>
+            <p class="subtagline">Electric Forest's Premier Camping Community</p>
+            <span class="age-badge">🌲 18+ Only 🌲</span>
+        </header>
+
+        <!-- ═══════════════ NAV ═══════════════ -->
+        <nav>
+            <a href="#about">About C.A.R.L.</a>
+            <a href="#camps">Our Camps</a>
+            <a href="#exchange">The Exchange</a>
+            <a href="#join">Join Us</a>
+            <a href="#counselor">Become a Counselor</a>
+        </nav>
+
+        <!-- ═══════════════ ABOUT ═══════════════ -->
+        <section id="about">
+            <h2>Welcome Home, Forest Fam</h2>
+            <hr class="section-rule">
+            <p>
+                C.A.R.L. (Camp Against Real Life) is the official unofficial camp of Electric Forest's Reddit and Discord community!
+                C.A.R.L. provides a home away from home for everyone from first-time Foresters to our 10-in-the-Forest veterans. The camps are community-led
+                by our C.A.R.L. Counselors and them, along with Head Counselor Parksy, will provide you with any and all information regarding C.A.R.L. 2026!
+            </p>
+            <p>
+                Born from the ashes of Camp Reddit, C.A.R.L. is a true representation of Forest Family. From seasoned vets of Sherwood Forest
+                to our first-time Foresters making their Forest debut, C.A.R.L. can be your "home away from home." Whether
+                you're getting down at Sherwood Court or need a friendly face to explore the Forest with, C.A.R.L. is here for you.
+            </p>
+
+            <div class="highlight-box">
+                <p><strong>📞 Please Note:</strong> C.A.R.L. is an 18+ community. All participants must be 18 years of age or older.</p>
+            </div>
+
+            <div class="info-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="info-box">
+                    <h4>🌲 Forest Family</h4>
+                    <p>Join a welcoming community of internet nerds who are passionate about Electric Forest and willing to bring you in as one of their own.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🎪 Two Camp Options</h4>
+                    <p>Choose between General Admission camping or Good Life camping — both locations deliver the full C.A.R.L. experience.</p>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center;">
+                <div class="info-box" style="max-width:380px; width:100%;">
+                    <h4>🎁 The Exchange</h4>
+                    <p>Our annual tradition where campers share anything and everything with fellow Reddit/Discord members. Meet your internet nerds and make some trades!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ CAMPS ═══════════════ -->
+        <section id="camps">
+            <h2>Choose Your Camp</h2>
+            <hr class="section-rule">
+            <p style="text-align:center;margin-bottom:40px;">
+                C.A.R.L. operates in two locations to accommodate different festival experiences. Both camps share the same
+                vibes, community, and Forest shenanigans, just in different parts of the venue!
+            </p>
+
+            <div class="camp-grid">
+                <div class="camp-card">
+                    <span class="icon">⛺</span>
+                    <h4>General Admission</h4>
+                    <p>The OG C.A.R.L. experience. In the GA campground is where you'll see the majority
+                    of our C.A.R.L. campers. This is where the energy is pumping, the vibes are immaculate, and shenanigans are afoot.</p>
+                    <span class="tag">The Classic Experience</span>
+                    <p style="margin-top: 20px; color: var(--warm-amber); font-weight: 600; font-size: 0.97rem;">
+                        Perfect for: First-timers, budget-conscious Foresters, and those who love the traditional camping vibe
+                    </p>
+                </div>
+                <div class="camp-card">
+                    <span class="icon">🏕️</span>
+                    <h4>Good Life</h4>
+                    <p>For those wanting to taste the Good Life, we have C.A.R.L GL. Enjoy all the C.A.R.L. community benefits
+                    with the added comfort of Good Life perks like air-conditioned bathrooms and exclusive areas.</p>
+                    <span class="tag">Elevated Comfort</span>
+                    <p style="margin-top: 20px; color: var(--warm-amber); font-weight: 600; font-size: 0.97rem;">
+                        Perfect for: Foresters wanting extra comfort, those prioritizing convenience, and GL ticket holders
+                    </p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>📍 Note:</strong> Your camping location is determined by your festival ticket type.
+                GA ticket holders camp in GA, Good Life ticket holders camp in Good Life. Both C.A.R.L. camps maintain
+                close communication and the opportunity for meetups is endless!</p>
+            </div>
+        </section>
+
+        <!-- ═══════════════ EXCHANGE ═══════════════ -->
+        <section id="exchange">
+            <h2>The Exchange</h2>
+            <hr class="section-rule">
+            <p style="text-align:center;">
+                One of C.A.R.L.'s most cherished traditions is The Exchange. Formerly known as our Annual Beer Exchange,
+                in 2025 we kicked that to the curb and introduced The Exchange. Whether you're bringing baked treats,
+                trinkets, or a painting you made, there will be no money exchanged. It's about the love, creativity, and thoughtfulness you put into what you share.
+            </p>
+
+            <h3 style="text-align:center;">How The Exchange Works</h3>
+            <div class="ornament">— ◆ —</div>
+            <div class="info-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="info-box">
+                    <h4>1 · Create Something Special</h4>
+                    <p>Make or bring items to share with fellow campers. Popular offerings include friendship bracelets,
+                    kandi, baked goods, festival pins, art prints, patches, stickers, or anything meaningful to you.</p>
+                </div>
+                <div class="info-box">
+                    <h4>2 · Bring What You Can</h4>
+                    <p>There's no minimum or maximum! Some folks bring 5 items, others bring 50. Participate at whatever
+                    level feels right for you. The spirit of giving is what matters most.</p>
+                </div>
+                <div class="info-box">
+                    <h4>3 · Exchange &amp; Connect</h4>
+                    <p>We'll gather at a designated time and space where you can browse, trade, and connect with fellow
+                    C.A.R.L. members. Exact details on the Exchange and Meetup will be provided closer to the festival.</p>
+                </div>
+                <div class="info-box">
+                    <h4>4 · Take Home Memories</h4>
+                    <p>Leave with treasures that remind you of the amazing people you met and the connections you made.
+                    These become cherished keepsakes from your Forest experience.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>💡 Pro Tip:</strong> Start thinking about your Exchange offerings early! Many C.A.R.L. members
+                spend months crafting special items. Join our Discord to share ideas and get inspired by what others are creating.</p>
+            </div>
+        </section>
+
+        <!-- ═══════════════ JOIN ═══════════════ -->
+        <section id="join">
+            <h2>Join C.A.R.L.</h2>
+            <hr class="section-rule">
+            <p style="text-align:center;">
+                Ready to find your Forest Family? Whether you're camping in General Admission or Good Life,
+                we'd love to have you as part of C.A.R.L. Fill out the form below to register for the 2026 season!
+            </p>
+
+            <div class="form-section" id="attendee-form">
+                <h3 style="text-align:center;margin-bottom:26px;">Attendee Registration Form</h3>
+
+                <iframe
+                    class="form-container"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSeVQ0a4iHSW4TXdJZBSFCPO_uYBfPX3tbyegmwvzxbmQWjeuw/viewform?usp=dialog"
+                    frameborder="0"
+                    marginheight="0"
+                    marginwidth="0">
+                    Loading…
+                </iframe>
+
+                <p class="form-note">
+                    Having trouble with the form?
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeVQ0a4iHSW4TXdJZBSFCPO_uYBfPX3tbyegmwvzxbmQWjeuw/viewform?usp=dialog" target="_blank">Open in new tab</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- ═══════════════ COUNSELOR ═══════════════ -->
+        <section id="counselor">
+            <h2>Become a C.A.R.L. Counselor</h2>
+            <hr class="section-rule">
+            <p>
+                C.A.R.L. counselors are the heartbeat of our community. They're the organizers, the connectors, and the
+                folks who help make the magic happen. As a counselor, you'll play a vital role in creating an inclusive,
+                safe, and unforgettable experience for everyone at camp.
+            </p>
+
+            <h3 style="text-align:center;">What Does a Counselor Do?</h3>
+            <div class="info-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="info-box">
+                    <h4>🎯 Organize &amp; Facilitate</h4>
+                    <p>Coordinate the caravan in to camp, help with the camp layout, organize potential meetups at sets for your camp, and help keep
+                    things running smoothly throughout the weekend.</p>
+                </div>
+                <div class="info-box">
+                    <h4>🛡️ Support &amp; Safety</h4>
+                    <p>Be a resource for campers who need help, promote an inclusive environment where all are welcome,
+                    and communicate potential issues with staff/Ground Control/etc.</p>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:center;">
+                <div class="info-box" style="max-width:380px; width:100%;">
+                    <h4>📱 Communication</h4>
+                    <p>Stay active in Discord/Reddit, share important updates, coordinate with other campers, and
+                    help with pre-festival planning of the camp.</p>
+                </div>
+            </div>
+
+            <h3 style="text-align:center;">What We're Looking For</h3>
+            <p style="margin:24px 0 20px;">
+                We're seeking passionate, responsible Foresters who embody the spirit of community and care.
+                Here's what makes a great C.A.R.L. counselor:
+            </p>
+            <ul class="req-list">
+                <li><strong>Leadership Experience:</strong> You've organized a group camp at a large music festival in the past</li>
+                <li><strong>Electric Forest Knowledge:</strong> Previous Forest attendance is strongly preferred (but not absolutely required)</li>
+                <li><strong>Communication Skills:</strong> You're responsive, clear, and comfortable communicating online and in-person</li>
+                <li><strong>Additional Skills/Traits:</strong> Have something you think makes you more well equipped to lead? Let us know!</li>
+                <li><strong>Must be 18+:</strong> All counselors must be at least 18 years old</li>
+            </ul>
+
+            <div class="form-section" id="counselor-form">
+                <h3 style="text-align:center;margin-bottom:26px;">Counselor Application Form</h3>
+
+                <iframe
+                    class="form-container"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSeDK_VqJKa1qeq5iEQN11pqJnUiS5aU6BqJDAGKVP3IYPwDig/viewform?usp=header"
+                    frameborder="0"
+                    marginheight="0"
+                    marginwidth="0">
+                    Loading…
+                </iframe>
+
+                <p class="form-note">
+                    Having trouble with the form?
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDK_VqJKa1qeq5iEQN11pqJnUiS5aU6BqJDAGKVP3IYPwDig/viewform?usp=header" target="_blank">Open in new tab</a>
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer>
+        <div class="footer-logo">C.A.R.L.</div>
+        <div class="footer-tagline">Camp Against Real Life</div>
+
+        <div class="social-links">
+            <a href="https://www.reddit.com/r/ElectricForest/" target="_blank">Reddit</a>
+            <a href="https://discord.gg/ElectricForest" target="_blank">Discord</a>
+        </div>
+
+        <p class="footer-disclaimer">
+            C.A.R.L. is a community-organized camping group and is not officially affiliated with Electric Forest,
+            Insomniac, or any festival producers. We're just a bunch of Foresters who love camping together!
+        </p>
+
+        <p class="footer-sign">🌲 Happy Forest 🌲</p>
+    </footer>
+
+    <script>
+        // ── Generate starfield ──
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = 1 + Math.random() * 2.5;
+            star.style.cssText = `
+                top: ${Math.random() * 60}%;
+                left: ${Math.random() * 100}%;
+                width: ${size}px;
+                height: ${size}px;
+                --dur: ${3 + Math.random() * 5}s;
+                --delay: ${Math.random() * 6}s;
+            `;
+            starsContainer.appendChild(star);
+        }
+
+        // ── Extra fireflies ──
+        // Rainbow colors at muted/dim brightness matching the original
+        const ffColors = [
+            '#c45b5b', // muted red
+            '#c47a3a', // muted orange
+            '#c49a3a', // muted yellow
+            '#7bb85c', // muted green
+            '#5bc4b8', // muted cyan
+            '#5b8fc4', // muted blue
+            '#a35bc4', // muted violet
+            '#c45b9a', // muted magenta
+        ];
+        for (let i = 0; i < 16; i++) {
+            const ff = document.createElement('div');
+            ff.className = 'firefly';
+            const c = ffColors[Math.floor(Math.random() * ffColors.length)];
+            const sz = 4 + Math.random() * 3;
+            ff.style.cssText = `
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                width: ${sz}px;
+                height: ${sz}px;
+                background: radial-gradient(circle, ${c}, transparent);
+                box-shadow: 0 0 ${16 + Math.random() * 10}px ${c};
+                --dur: ${12 + Math.random() * 7}s;
+                --delay: ${Math.random() * 5}s;
+            `;
+            document.body.appendChild(ff);
+        }
+
+        // ── Scroll-reveal sections ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // ── Smooth scroll for nav ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
